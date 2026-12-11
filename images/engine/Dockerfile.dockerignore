@@ -1,0 +1,7 @@
+# The engine builds from the repository root; send only what the Dockerfile copies.
+*
+!engine/pyproject.toml
+!engine/README.md
+!engine/src
+!vendor/med-agent-hub/packages/med-agent-core
+!vendor/med-agent-hub/packages/med-agent-runtime

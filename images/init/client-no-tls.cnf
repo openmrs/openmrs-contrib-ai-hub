@@ -1,0 +1,4 @@
+# The stack runs MariaDB 10.11 on a private compose network without TLS. This client (11.x)
+# requires TLS by default, which makes every connection to that server fail.
+[client]
+skip-ssl

@@ -1,0 +1,3 @@
+[submodule "vendor/med-agent-hub"]
+	path = vendor/med-agent-hub
+	url = https://github.com/pmanko/med-agent-hub.git

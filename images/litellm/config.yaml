@@ -1,0 +1,27 @@
+# Model routes for openmrs-ai-engine. The engine calls these by model_name through its
+# openai-compatible provider; ANTHROPIC_API_KEY and LITELLM_MASTER_KEY come from the environment.
+#
+# The engine treats every openai-compatible backend as llama.cpp, so it always sends
+# repeat_penalty and dry_multiplier; Anthropic rejects unknown fields, so each route drops them.
+# drop_params also removes temperature, which the Claude 5.5 models accept only at its default.
+
+x-anthropic-route: &anthropic-route
+  api_key: os.environ/ANTHROPIC_API_KEY
+  additional_drop_params: [repeat_penalty, dry_multiplier]
+
+model_list:
+  - model_name: claude-opus-5-5
+    litellm_params:
+      <<: *anthropic-route
+      model: anthropic/claude-opus-5-5
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      <<: *anthropic-route
+      model: anthropic/claude-sonnet-5-5
+  - model_name: claude-haiku-5-5
+    litellm_params:
+      <<: *anthropic-route
+      model: anthropic/claude-haiku-5-5
+
+litellm_settings:
+  drop_params: true
